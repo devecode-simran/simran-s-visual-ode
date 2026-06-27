@@ -262,35 +262,63 @@ function About() {
 
 function Contact() {
   return (
-    <section id="contact" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
+    <footer id="contact" className="border-t border-border px-6 py-20 md:px-12 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          §04 — Contact
-        </p>
-        <h2 className="mt-8 font-serif text-5xl leading-[1.02] tracking-[-0.02em] text-foreground md:text-8xl lg:text-[9rem]">
-          Let's make
-          <span className="block italic text-muted-foreground">something quiet,</span>
-          <span className="block">careful, and fast.</span>
-        </h2>
-        <div className="mt-16 flex flex-col gap-10 border-t border-border pt-10 md:flex-row md:items-end md:justify-between">
-          <a
-            href="mailto:hello@simransinha.dev"
-            className="font-serif text-3xl text-foreground underline decoration-border underline-offset-[10px] transition-colors hover:decoration-foreground md:text-5xl"
-          >
-            hello@simransinha.dev
-          </a>
-          <ul className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.22em] text-foreground">
-            <li><a href="#" className="hover:text-muted-foreground">GitHub ↗</a></li>
-            <li><a href="#" className="hover:text-muted-foreground">LinkedIn ↗</a></li>
-            <li><a href="#" className="hover:text-muted-foreground">Read.cv ↗</a></li>
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          <span>§04 — Contact</span>
+          <span className="hidden sm:inline">Available — Q3 2026</span>
+        </div>
+        <a
+          href="mailto:sinhasimran10@gmail.com"
+          className="mt-10 block break-all font-serif text-[2.25rem] leading-[1.05] tracking-[-0.02em] text-foreground transition-opacity hover:opacity-70 sm:text-6xl md:text-7xl lg:text-[7.5rem]"
+        >
+          sinhasimran10@gmail.com
+        </a>
+        <div className="mt-12 flex flex-col gap-8 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            Open to senior full-stack and product engineering roles, contract collaborations,
+            and editorial product work.
+          </p>
+          <ul className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground">
+            <li>
+              <a
+                href="mailto:sinhasimran10@gmail.com"
+                aria-label="Email Simran"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              >
+                <Mail className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://linkedin.com/in/simransinha1312"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              >
+                <Linkedin className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              >
+                <Github className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+            </li>
           </ul>
         </div>
-        <div className="mt-24 flex items-center justify-between border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© MMXXVI — Simran Sinha</span>
           <span>Bengaluru / 12.97°N 77.59°E</span>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }
 
