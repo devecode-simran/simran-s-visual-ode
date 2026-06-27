@@ -19,26 +19,47 @@ const projects = [
   {
     n: "01",
     year: "2025",
-    title: "Atelier Commerce",
-    tag: "E-Commerce / Next.js",
+    title: "Real-Time MedTech Chat Platform",
+    subtitle: "Architecture & Frontend Design",
+    tag: "React · Node · WebSockets · FastAPI",
     image: project1,
-    blurb: "A headless storefront for an independent fashion label — built around editorial storytelling and sub-second navigation.",
+    blurb: "A sleek, clean clinical interface for real-time diagnostic conversations between practitioners and patients.",
+    impact: "Scaled to 300+ active clinical users and load-tested for 2,000+ concurrent connections. Reduced processing latency by 30% with sub-1-second production response times.",
+    metrics: [
+      { k: "Active users", v: "300+" },
+      { k: "Concurrent", v: "2,000+" },
+      { k: "Latency", v: "−30%" },
+    ],
   },
   {
     n: "02",
     year: "2024",
-    title: "Form & Function",
-    tag: "Design System / React",
+    title: "High-Growth Full-Stack CRM",
+    subtitle: "Performance Optimization & SEO",
+    tag: "React · Node · MySQL",
     image: project2,
-    blurb: "A 60-component design system and token pipeline shipped across four product teams.",
+    blurb: "A minimalist data-visualization CRM tuned for speed, discoverability, and high-intent lead capture.",
+    impact: "Improved lead capture efficiency by 25%. Engineered lazy loading and code splitting to achieve a 40%+ improvement in Lighthouse performance scores.",
+    metrics: [
+      { k: "Lead capture", v: "+25%" },
+      { k: "Lighthouse", v: "+40%" },
+      { k: "Bundle", v: "Split" },
+    ],
   },
   {
     n: "03",
     year: "2024",
-    title: "Quiet Index",
-    tag: "Editorial / Full Stack",
+    title: "Secure Payment & Messaging System",
+    subtitle: "End-to-End Application",
+    tag: "Python · MySQL · CSS3 · Relational Schemas",
     image: project3,
-    blurb: "A long-form publication platform with a custom CMS, typography engine, and reader-first performance budget.",
+    blurb: "An end-to-end transactional and messaging stack with hardened schemas and audit-ready data flows.",
+    impact: "Designed scalable relational database schemas with composite indexes for sub-100ms response times under high-traffic conditions.",
+    metrics: [
+      { k: "Response", v: "<100ms" },
+      { k: "Indexes", v: "Composite" },
+      { k: "Scope", v: "End-to-end" },
+    ],
   },
 ];
 
@@ -117,17 +138,35 @@ function Work() {
               key={p.n}
               className={`grid grid-cols-12 gap-6 md:gap-10 ${i % 2 === 1 ? "md:[&>figure]:order-2" : ""}`}
             >
-              <figure className="col-span-12 md:col-span-8">
-                <div className="overflow-hidden bg-muted">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    width={1280}
-                    height={1600}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-[1.02] md:aspect-[5/4]"
-                  />
-                </div>
+              <figure className="group relative col-span-12 cursor-pointer overflow-hidden bg-muted md:col-span-8">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  width={1280}
+                  height={1600}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] md:aspect-[5/4]"
+                />
+                <figcaption
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-foreground/92 p-6 text-background opacity-0 backdrop-blur-[2px] transition-opacity duration-500 ease-out group-hover:opacity-100 md:p-10"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-background/70">
+                    <span>Engineering Impact</span>
+                    <span>{p.n}</span>
+                  </div>
+                  <p className="max-w-xl font-serif text-2xl leading-snug tracking-tight md:text-3xl">
+                    {p.impact}
+                  </p>
+                  <dl className="grid grid-cols-3 gap-4 border-t border-background/25 pt-5 font-mono text-[10px] uppercase tracking-[0.22em]">
+                    {p.metrics.map((m) => (
+                      <div key={m.k}>
+                        <dt className="text-background/60">{m.k}</dt>
+                        <dd className="mt-1 text-background">{m.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </figcaption>
               </figure>
               <div className="col-span-12 flex flex-col justify-between md:col-span-4">
                 <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -135,6 +174,9 @@ function Work() {
                   <span>{p.year}</span>
                 </div>
                 <div className="mt-6 flex-1">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                    {p.subtitle}
+                  </p>
                   <h3 className="font-serif text-3xl leading-tight tracking-tight text-foreground md:text-4xl">
                     {p.title}
                   </h3>
@@ -179,35 +221,38 @@ function About() {
           </h2>
         </div>
         <div className="col-span-12 space-y-6 text-sm leading-relaxed text-foreground md:col-span-5 md:pt-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            2.5+ years · Production web applications · Startup velocity
+          </p>
           <p>
-            I'm a full stack developer who treats interfaces as artifacts and systems as
-            architecture. Six years of shipping production software for studios, startups,
-            and independent makers — always with the conviction that craft on the surface
-            and rigor underneath are the same discipline.
+            I'm a Full Stack Developer with 2.5+ years of experience building
+            production-grade web applications in fast-paced startup environments.
+            I treat interfaces as artifacts and systems as architecture — shipping
+            for clinical platforms, CRMs, and transactional products where craft
+            on the surface and rigor underneath are the same discipline.
           </p>
           <p className="text-muted-foreground">
             My work lives at the seam between aesthetics and infrastructure: type systems
             and TypeScript, motion design and message queues, color theory and caching
             layers. I build the database schema with the same care as the easing curve.
           </p>
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-8 font-mono text-[11px] uppercase tracking-[0.15em]">
-            <div>
-              <dt className="text-muted-foreground">Frontend</dt>
-              <dd className="mt-1 text-foreground">React · Next · Motion</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Backend</dt>
-              <dd className="mt-1 text-foreground">Node · Postgres · Edge</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Design</dt>
-              <dd className="mt-1 text-foreground">Figma · Typography</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Infra</dt>
-              <dd className="mt-1 text-foreground">AWS · Cloudflare · CI</dd>
-            </div>
-          </dl>
+          <div className="mt-10 border-t border-border pt-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              Skills Matrix
+            </p>
+            <dl className="mt-6 divide-y divide-border border-y border-border">
+              {[
+                { k: "Frontend", v: "React · TypeScript · Tailwind · Figma" },
+                { k: "Backend", v: "Node.js · FastAPI · Python · MySQL · WebSockets" },
+                { k: "Optimization", v: "Core Web Vitals · Latency Reduction" },
+              ].map((row) => (
+                <div key={row.k} className="grid grid-cols-12 gap-4 py-4 font-mono text-[11px] uppercase tracking-[0.18em]">
+                  <dt className="col-span-4 text-muted-foreground">{row.k}</dt>
+                  <dd className="col-span-8 text-foreground">{row.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>
