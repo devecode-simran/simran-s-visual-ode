@@ -1,29 +1,261 @@
 import { createFileRoute } from "@tanstack/react-router";
+import project1 from "@/assets/project-1.jpg";
+import project2 from "@/assets/project-2.jpg";
+import project3 from "@/assets/project-3.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Simran Sinha — Full Stack Developer & UI/UX Craftsman" },
+      { name: "description", content: "Portfolio of Simran Sinha, a Bengaluru-based full stack developer crafting high-performance digital experiences with a designer's eye and an engineer's precision." },
+      { property: "og:title", content: "Simran Sinha — Full Stack Developer" },
+      { property: "og:description", content: "Crafting high-performance digital experiences with a designer's eye and an engineer's precision." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const projects = [
+  {
+    n: "01",
+    year: "2025",
+    title: "Atelier Commerce",
+    tag: "E-Commerce / Next.js",
+    image: project1,
+    blurb: "A headless storefront for an independent fashion label — built around editorial storytelling and sub-second navigation.",
+  },
+  {
+    n: "02",
+    year: "2024",
+    title: "Form & Function",
+    tag: "Design System / React",
+    image: project2,
+    blurb: "A 60-component design system and token pipeline shipped across four product teams.",
+  },
+  {
+    n: "03",
+    year: "2024",
+    title: "Quiet Index",
+    tag: "Editorial / Full Stack",
+    image: project3,
+    blurb: "A long-form publication platform with a custom CMS, typography engine, and reader-first performance budget.",
+  },
+];
+
+function Nav() {
+  return (
+    <header className="fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(96%,72rem)]">
+      <nav className="flex items-center justify-between rounded-full border border-border bg-background/75 px-5 py-2.5 backdrop-blur-md">
+        <a href="#top" className="font-serif text-lg tracking-tight text-foreground">
+          Simran Sinha
+        </a>
+        <ul className="flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          <li><a href="#work" className="transition-colors hover:text-foreground">Work</a></li>
+          <li><a href="#about" className="transition-colors hover:text-foreground">About</a></li>
+          <li><a href="#contact" className="transition-colors hover:text-foreground">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative px-6 pt-40 pb-24 md:px-12 md:pt-48 md:pb-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          <span>N°01 — Portfolio</span>
+          <span className="hidden md:inline">MMXXV / Vol. I</span>
+        </div>
+        <div className="mt-12 border-t border-border pt-12 md:mt-16 md:pt-16">
+          <h1 className="font-serif text-[2.75rem] leading-[1.02] tracking-[-0.02em] text-foreground sm:text-6xl md:text-[5.5rem] lg:text-[7rem]">
+            Simran Sinha
+            <span className="block text-muted-foreground italic">— crafting</span>
+            <span className="block">high-performance</span>
+            <span className="block">digital experiences</span>
+            <span className="block text-muted-foreground italic">with a designer's eye</span>
+            <span className="block">& an engineer's precision.</span>
+          </h1>
+        </div>
+        <div className="mt-12 flex flex-wrap items-center gap-4 md:mt-16">
+          <span className="inline-flex items-center gap-3 rounded-full border border-foreground/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
+            Full Stack Developer
+            <span className="text-muted-foreground">/</span>
+            Based in Bengaluru
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            Available — Q3 2026
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Work() {
+  return (
+    <section id="work" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              §02 — Selected Work
+            </p>
+            <h2 className="mt-4 font-serif text-4xl tracking-tight text-foreground md:text-6xl">
+              An album of <span className="italic text-muted-foreground">recent</span> works.
+            </h2>
+          </div>
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground md:inline">
+            03 Projects
+          </span>
+        </div>
+
+        <div className="mt-16 space-y-24 md:mt-24 md:space-y-32">
+          {projects.map((p, i) => (
+            <article
+              key={p.n}
+              className={`grid grid-cols-12 gap-6 md:gap-10 ${i % 2 === 1 ? "md:[&>figure]:order-2" : ""}`}
+            >
+              <figure className="col-span-12 md:col-span-8">
+                <div className="overflow-hidden bg-muted">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    width={1280}
+                    height={1600}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-[1.02] md:aspect-[5/4]"
+                  />
+                </div>
+              </figure>
+              <div className="col-span-12 flex flex-col justify-between md:col-span-4">
+                <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                  <span>{p.n}</span>
+                  <span>{p.year}</span>
+                </div>
+                <div className="mt-6 flex-1">
+                  <h3 className="font-serif text-3xl leading-tight tracking-tight text-foreground md:text-4xl">
+                    {p.title}
+                  </h3>
+                  <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                    {p.blurb}
+                  </p>
+                </div>
+                <div className="mt-8 flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground">
+                    {p.tag}
+                  </span>
+                  <a
+                    href="#"
+                    className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground"
+                  >
+                    View
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
+      <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 md:gap-12">
+        <div className="col-span-12 md:col-span-1">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            §03
+          </p>
+        </div>
+        <div className="col-span-12 md:col-span-6">
+          <h2 className="font-serif text-5xl leading-[1] tracking-[-0.02em] text-foreground md:text-7xl lg:text-[6.5rem]">
+            Between <span className="italic text-muted-foreground">pixel</span>
+            <span className="block">& <span className="italic text-muted-foreground">protocol</span>.</span>
+          </h2>
+        </div>
+        <div className="col-span-12 space-y-6 text-sm leading-relaxed text-foreground md:col-span-5 md:pt-6">
+          <p>
+            I'm a full stack developer who treats interfaces as artifacts and systems as
+            architecture. Six years of shipping production software for studios, startups,
+            and independent makers — always with the conviction that craft on the surface
+            and rigor underneath are the same discipline.
+          </p>
+          <p className="text-muted-foreground">
+            My work lives at the seam between aesthetics and infrastructure: type systems
+            and TypeScript, motion design and message queues, color theory and caching
+            layers. I build the database schema with the same care as the easing curve.
+          </p>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-8 font-mono text-[11px] uppercase tracking-[0.15em]">
+            <div>
+              <dt className="text-muted-foreground">Frontend</dt>
+              <dd className="mt-1 text-foreground">React · Next · Motion</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Backend</dt>
+              <dd className="mt-1 text-foreground">Node · Postgres · Edge</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Design</dt>
+              <dd className="mt-1 text-foreground">Figma · Typography</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Infra</dt>
+              <dd className="mt-1 text-foreground">AWS · Cloudflare · CI</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          §04 — Contact
+        </p>
+        <h2 className="mt-8 font-serif text-5xl leading-[1.02] tracking-[-0.02em] text-foreground md:text-8xl lg:text-[9rem]">
+          Let's make
+          <span className="block italic text-muted-foreground">something quiet,</span>
+          <span className="block">careful, and fast.</span>
+        </h2>
+        <div className="mt-16 flex flex-col gap-10 border-t border-border pt-10 md:flex-row md:items-end md:justify-between">
+          <a
+            href="mailto:hello@simransinha.dev"
+            className="font-serif text-3xl text-foreground underline decoration-border underline-offset-[10px] transition-colors hover:decoration-foreground md:text-5xl"
+          >
+            hello@simransinha.dev
+          </a>
+          <ul className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.22em] text-foreground">
+            <li><a href="#" className="hover:text-muted-foreground">GitHub ↗</a></li>
+            <li><a href="#" className="hover:text-muted-foreground">LinkedIn ↗</a></li>
+            <li><a href="#" className="hover:text-muted-foreground">Read.cv ↗</a></li>
+          </ul>
+        </div>
+        <div className="mt-24 flex items-center justify-between border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          <span>© MMXXVI — Simran Sinha</span>
+          <span>Bengaluru / 12.97°N 77.59°E</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background text-foreground antialiased">
+      <Nav />
+      <Hero />
+      <Work />
+      <About />
+      <Contact />
+    </main>
   );
 }
