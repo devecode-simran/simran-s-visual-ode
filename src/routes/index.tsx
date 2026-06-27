@@ -150,7 +150,7 @@ function Work() {
                 />
                 <figcaption
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-foreground/92 p-6 text-background opacity-0 backdrop-blur-[2px] transition-opacity duration-500 ease-out group-hover:opacity-100 md:p-10"
+                  className="pointer-events-none absolute inset-0 flex translate-y-3 flex-col justify-between bg-foreground/92 p-6 text-background opacity-0 backdrop-blur-[2px] transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 md:p-10"
                 >
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-background/70">
                     <span>Engineering Impact</span>
