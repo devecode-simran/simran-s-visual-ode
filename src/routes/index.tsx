@@ -1,114 +1,129 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Github, Linkedin, Mail } from "lucide-react";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Nav } from "@/components/portfolio/Nav";
+import { Footer } from "@/components/portfolio/Footer";
+import { PageShell } from "@/components/portfolio/PageShell";
+import { SkillStrip } from "@/components/portfolio/SkillStrip";
+import { HeroPortrait } from "@/components/portfolio/HeroPortrait";
+import { ProjectCard } from "@/components/portfolio/ProjectCard";
+import { FeaturedWork } from "@/components/portfolio/FeaturedWork";
+import { SkillsShowcase } from "@/components/portfolio/SkillsShowcase";
+import { SectionLabel } from "@/components/portfolio/SectionLabel";
+import { AvailabilityBadge } from "@/components/portfolio/AvailabilityBadge";
+import { ResumeActions } from "@/components/portfolio/ResumeActions";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { projects } from "@/lib/projects";
+import { contact, experience, education, talentStats } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Simran Sinha — Full Stack Developer & UI/UX Craftsman" },
-      { name: "description", content: "Portfolio of Simran Sinha, a Bengaluru-based full stack developer crafting high-performance digital experiences with a designer's eye and an engineer's precision." },
-      { property: "og:title", content: "Simran Sinha — Full Stack Developer" },
-      { property: "og:description", content: "Crafting high-performance digital experiences with a designer's eye and an engineer's precision." },
+      { title: "Simran Sinha - Full Stack Developer" },
+      {
+        name: "description",
+        content:
+          "Frontend engineer and UI/UX-focused full stack developer in Bengaluru — React, TypeScript, design systems, and high-performance interfaces.",
+      },
+      { property: "og:title", content: "Simran Sinha -Full Stack Developer" },
+      {
+        property: "og:description",
+        content:
+          "Crafting polished, performant web interfaces with a designer's eye and an engineer's precision.",
+      },
     ],
   }),
   component: Index,
 });
 
-const projects = [
-  {
-    n: "01",
-    year: "2025",
-    title: "Real-Time MedTech Chat Platform",
-    subtitle: "Architecture & Frontend Design",
-    tag: "React · Node · WebSockets · FastAPI",
-    image: project1,
-    blurb: "A sleek, clean clinical interface for real-time diagnostic conversations between practitioners and patients.",
-    impact: "Scaled to 300+ active clinical users and load-tested for 2,000+ concurrent connections. Reduced processing latency by 30% with sub-1-second production response times.",
-    metrics: [
-      { k: "Active users", v: "300+" },
-      { k: "Concurrent", v: "2,000+" },
-      { k: "Latency", v: "−30%" },
-    ],
-  },
-  {
-    n: "02",
-    year: "2024",
-    title: "High-Growth Full-Stack CRM",
-    subtitle: "Performance Optimization & SEO",
-    tag: "React · Node · MySQL",
-    image: project2,
-    blurb: "A minimalist data-visualization CRM tuned for speed, discoverability, and high-intent lead capture.",
-    impact: "Improved lead capture efficiency by 25%. Engineered lazy loading and code splitting to achieve a 40%+ improvement in Lighthouse performance scores.",
-    metrics: [
-      { k: "Lead capture", v: "+25%" },
-      { k: "Lighthouse", v: "+40%" },
-      { k: "Bundle", v: "Split" },
-    ],
-  },
-  {
-    n: "03",
-    year: "2024",
-    title: "Secure Payment & Messaging System",
-    subtitle: "End-to-End Application",
-    tag: "Python · MySQL · CSS3 · Relational Schemas",
-    image: project3,
-    blurb: "An end-to-end transactional and messaging stack with hardened schemas and audit-ready data flows.",
-    impact: "Designed scalable relational database schemas with composite indexes for sub-100ms response times under high-traffic conditions.",
-    metrics: [
-      { k: "Response", v: "<100ms" },
-      { k: "Indexes", v: "Composite" },
-      { k: "Scope", v: "End-to-end" },
-    ],
-  },
-];
-
-function Nav() {
-  return (
-    <header className="fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(96%,72rem)]">
-      <nav className="flex items-center justify-between rounded-full border border-border bg-background/75 px-5 py-2.5 backdrop-blur-md">
-        <a href="#top" className="font-serif text-lg tracking-tight text-foreground">
-          Simran Sinha
-        </a>
-        <ul className="flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-          <li><a href="#work" className="transition-colors hover:text-foreground">Work</a></li>
-          <li><a href="#about" className="transition-colors hover:text-foreground">About</a></li>
-          <li><a href="#contact" className="transition-colors hover:text-foreground">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-  );
-}
-
 function Hero() {
   return (
-    <section id="top" className="relative px-6 pt-40 pb-24 md:px-12 md:pt-48 md:pb-32">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          <span>N°01 — Portfolio</span>
-          <span className="hidden md:inline">MMXXV / Vol. I</span>
-        </div>
-        <div className="mt-12 border-t border-border pt-12 md:mt-16 md:pt-16">
-          <h1 className="font-serif text-[2.75rem] leading-[1.02] tracking-[-0.02em] text-foreground sm:text-6xl md:text-[5.5rem] lg:text-[7rem]">
-            Simran Sinha
-            <span className="block text-muted-foreground italic">— crafting</span>
-            <span className="block">high-performance</span>
-            <span className="block">digital experiences</span>
-            <span className="block text-muted-foreground italic">with a designer's eye</span>
-            <span className="block">& an engineer's precision.</span>
+    <section id="top" className="hero-section px-6 md:px-12">
+      <div className="hero-section__grid mx-auto max-w-7xl">
+        <div className="hero-section__content animate-in">
+          <div className="hero-section__badges flex flex-wrap items-center justify-center gap-2 md:justify-start">
+            <AvailabilityBadge />
+            <Badge variant="accent">Frontend · UI/UX · Full Stack</Badge>
+          </div>
+
+          <h1 className="type-display text-center text-foreground md:text-left">
+            I design &amp; build{" "}
+            <span className="accent-word italic text-foreground">interfaces</span> — the kind people
+            actually enjoy using.
           </h1>
+
+          <div className="hero-section__portrait hero-section__portrait--mobile">
+            <HeroPortrait size="hero" showTag={false} />
+          </div>
+
+          <p className="hero-section__lead type-body-lg text-center text-muted-foreground md:text-left">
+            Full-stack developer in Bengaluru. I care about the details — spacing, load time, and
+            how a screen feels the first time someone opens it.
+          </p>
+
+          <p className="hero-section__meta type-label text-center text-muted-foreground md:text-left">
+            Bengaluru · React · TypeScript · Figma · Node.js
+          </p>
+
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 type-body text-foreground md:justify-start">
+            <li>
+              <a
+                href={`mailto:${contact.email}`}
+                className="underline decoration-accent-bright/70 underline-offset-4 hover:decoration-accent-bright"
+                data-cursor="pointer"
+              >
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.phoneHref}
+                className="underline decoration-accent-bright/70 underline-offset-4 hover:decoration-accent-bright"
+                data-cursor="pointer"
+              >
+                {contact.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-accent-bright/70 underline-offset-4 hover:decoration-accent-bright"
+                data-cursor="pointer"
+              >
+                {contact.githubLabel}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+
+          <div className="hero-section__stats flex flex-wrap justify-center gap-2 md:justify-start">
+            {talentStats.map((stat) => (
+              <Badge key={stat.label} variant="stat" className="gap-2">
+                <span className="type-stat--sm text-foreground">{stat.value}</span>
+                <span>{stat.label}</span>
+              </Badge>
+            ))}
+          </div>
+
+          <div className="hero-section__actions">
+            <Button variant="portfolio" size="portfolio" asChild>
+              <Link to="/projects" data-cursor="pointer">
+                View my work
+              </Link>
+            </Button>
+            <Button variant="portfolioOutline" size="portfolio" asChild>
+              <a href="#skills" data-cursor="pointer">
+                Explore skills
+              </a>
+            </Button>
+            <ResumeActions inline size="portfolio" />
+          </div>
         </div>
-        <div className="mt-12 flex flex-wrap items-center gap-4 md:mt-16">
-          <span className="inline-flex items-center gap-3 rounded-full border border-foreground/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
-            Full Stack Developer
-            <span className="text-muted-foreground">/</span>
-            Based in Bengaluru
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            Available — Q3 2026
-          </span>
+
+        <div className="hero-section__portrait hero-section__portrait--aside animate-in animate-in-delay-2">
+          <HeroPortrait size="hero" />
         </div>
       </div>
     </section>
@@ -117,89 +132,31 @@ function Hero() {
 
 function Work() {
   return (
-    <section id="work" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
+    <section id="work" className="px-6 py-20 md:px-12 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="flex items-end justify-between">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-              §02 — Selected Work
-            </p>
-            <h2 className="mt-4 font-serif text-4xl tracking-tight text-foreground md:text-6xl">
-              An album of <span className="italic text-muted-foreground">recent</span> works.
+            <SectionLabel number="02">Selected work</SectionLabel>
+            <h2 className="type-heading mt-4 text-foreground">
+              Churn, Mendit, and Finance Tracker
             </h2>
+            <p className="type-body mt-4 max-w-xl text-muted-foreground">
+              Three products I designed and built — switch between them, try the sketch, then open
+              the repo or the live app.
+            </p>
           </div>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground md:inline">
-            03 Projects
-          </span>
+          <Link to="/projects" className="portfolio-link" data-cursor="pointer">
+            See all →
+          </Link>
         </div>
-
-        <div className="mt-16 space-y-24 md:mt-24 md:space-y-32">
-          {projects.map((p, i) => (
-            <article
-              key={p.n}
-              className={`grid grid-cols-12 gap-6 md:gap-10 ${i % 2 === 1 ? "md:[&>figure]:order-2" : ""}`}
-            >
-              <figure className="group relative col-span-12 cursor-pointer overflow-hidden bg-muted md:col-span-8">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  width={1280}
-                  height={1600}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] md:aspect-[5/4]"
-                />
-                <figcaption
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 flex translate-y-3 flex-col justify-between bg-foreground/92 p-6 text-background opacity-0 backdrop-blur-[2px] transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 md:p-10"
-                >
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-background/70">
-                    <span>Engineering Impact</span>
-                    <span>{p.n}</span>
-                  </div>
-                  <p className="max-w-xl font-serif text-2xl leading-snug tracking-tight md:text-3xl">
-                    {p.impact}
-                  </p>
-                  <dl className="grid grid-cols-3 gap-4 border-t border-background/25 pt-5 font-mono text-[10px] uppercase tracking-[0.22em]">
-                    {p.metrics.map((m) => (
-                      <div key={m.k}>
-                        <dt className="text-background/60">{m.k}</dt>
-                        <dd className="mt-1 text-background">{m.v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </figcaption>
-              </figure>
-              <div className="col-span-12 flex flex-col justify-between md:col-span-4">
-                <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  <span>{p.n}</span>
-                  <span>{p.year}</span>
-                </div>
-                <div className="mt-6 flex-1">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                    {p.subtitle}
-                  </p>
-                  <h3 className="font-serif text-3xl leading-tight tracking-tight text-foreground md:text-4xl">
-                    {p.title}
-                  </h3>
-                  <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                    {p.blurb}
-                  </p>
-                </div>
-                <div className="mt-8 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground">
-                    {p.tag}
-                  </span>
-                  <a
-                    href="#"
-                    className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground"
-                  >
-                    View
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
+        <FeaturedWork />
+        <div className="mt-16 space-y-16 md:mt-24 md:space-y-20">
+          <h3 className="type-label text-muted-foreground">Client &amp; academic work</h3>
+          {projects
+            .filter((project) => project.kind === "client")
+            .map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
+            ))}
         </div>
       </div>
     </section>
@@ -208,51 +165,83 @@ function Work() {
 
 function About() {
   return (
-    <section id="about" className="border-t border-border px-6 py-24 md:px-12 md:py-32">
-      <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 md:gap-12">
-        <div className="col-span-12 md:col-span-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-            §03
-          </p>
-        </div>
-        <div className="col-span-12 md:col-span-6">
-          <h2 className="font-serif text-5xl leading-[1] tracking-[-0.02em] text-foreground md:text-7xl lg:text-[6.5rem]">
-            Between <span className="italic text-muted-foreground">pixel</span>
-            <span className="block">& <span className="italic text-muted-foreground">protocol</span>.</span>
-          </h2>
-        </div>
-        <div className="col-span-12 space-y-6 text-sm leading-relaxed text-foreground md:col-span-5 md:pt-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            2.5+ years · Production web applications · Startup velocity
-          </p>
-          <p>
-            I'm a Full Stack Developer with 2.5+ years of experience building
-            production-grade web applications in fast-paced startup environments.
-            I treat interfaces as artifacts and systems as architecture — shipping
-            for clinical platforms, CRMs, and transactional products where craft
-            on the surface and rigor underneath are the same discipline.
-          </p>
-          <p className="text-muted-foreground">
-            My work lives at the seam between aesthetics and infrastructure: type systems
-            and TypeScript, motion design and message queues, color theory and caching
-            layers. I build the database schema with the same care as the easing curve.
-          </p>
-          <div className="mt-10 border-t border-border pt-8">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-              Skills Matrix
+    <section id="about" className="border-t border-border px-6 py-20 md:px-12 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionLabel number="03">About me</SectionLabel>
+            <h2 className="type-heading mt-4 text-foreground">
+              Where design taste meets <span className="accent-word italic text-foreground">clean code</span>
+            </h2>
+            <div className="mt-8 flex justify-center lg:hidden">
+              <HeroPortrait showTag={false} className="max-w-[200px]" />
+            </div>
+            <p className="type-body-lg mt-6 max-w-md text-foreground">
+              I build production-grade web apps with a frontend-first mindset — React architecture,
+              responsive layouts, Figma-to-code workflows, and the engineering depth to back every
+              pixel.
             </p>
-            <dl className="mt-6 divide-y divide-border border-y border-border">
-              {[
-                { k: "Frontend", v: "React · TypeScript · Tailwind · Figma" },
-                { k: "Backend", v: "Node.js · FastAPI · Python · MySQL · WebSockets" },
-                { k: "Optimization", v: "Core Web Vitals · Latency Reduction" },
-              ].map((row) => (
-                <div key={row.k} className="grid grid-cols-12 gap-4 py-4 font-mono text-[11px] uppercase tracking-[0.18em]">
-                  <dt className="col-span-4 text-muted-foreground">{row.k}</dt>
-                  <dd className="col-span-8 text-foreground">{row.v}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="type-body mt-4 max-w-md text-muted-foreground">
+              Trusted to own UI systems end-to-end: wireframes → component libraries → performance
+              audits → production deploys.
+            </p>
+
+            <div className="mt-12 border-t border-border pt-8">
+              <p className="type-label text-muted-foreground">Experience</p>
+              <ul className="mt-6 divide-y divide-border">
+                {experience.map((job) => (
+                  <li key={job.company} className="py-5 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="type-subheading text-foreground">{job.company}</p>
+                      <p className="type-caption uppercase text-muted-foreground">{job.period}</p>
+                    </div>
+                    <p className="type-label mt-1 !text-[0.7rem] text-muted-foreground">
+                      {job.role}
+                    </p>
+                    <p className="type-body mt-2 text-muted-foreground">{job.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-12 border-t border-border pt-8">
+              <p className="type-label text-muted-foreground">Education</p>
+              <ul className="mt-6 divide-y divide-border">
+                {education.map((edu) => (
+                  <li key={edu.degree} className="py-5 first:pt-0 last:pb-0">
+                    <p className="type-subheading text-foreground">{edu.degree}</p>
+                    <p className="type-body mt-1 text-foreground">{edu.school}</p>
+                    <p className="type-caption mt-1 uppercase text-muted-foreground">{edu.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            <div className="hidden justify-end lg:flex">
+              <HeroPortrait showTag={false} className="max-w-[220px]" />
+            </div>
+            <Card className="border-accent-bright/35 bg-accent-bright/10 shadow-none">
+              <CardContent className="p-7 md:p-8">
+                <p className="type-label text-foreground">What I bring to a team</p>
+                <ul className="mt-6 space-y-4">
+                  {[
+                    "Pixel-level UI with strong layout & typography instincts",
+                    "Reusable React architecture — components, state & perf",
+                    "Figma → production with design system thinking",
+                    "Full-stack fluency when the product needs more depth",
+                  ].map((item) => (
+                    <li key={item} className="flex gap-3 type-body text-foreground">
+                      <span className="mt-1 type-body text-muted-foreground" aria-hidden>
+                        →
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
@@ -260,76 +249,18 @@ function About() {
   );
 }
 
-function Contact() {
-  return (
-    <footer id="contact" className="border-t border-border px-6 py-20 md:px-12 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          <span>§04 — Contact</span>
-          <span className="hidden sm:inline">Available — Q3 2026</span>
-        </div>
-        <a
-          href="mailto:sinhasimran10@gmail.com"
-          className="mt-10 block break-all font-serif text-[2.25rem] leading-[1.05] tracking-[-0.02em] text-foreground transition-opacity hover:opacity-70 sm:text-6xl md:text-7xl lg:text-[7.5rem]"
-        >
-          sinhasimran10@gmail.com
-        </a>
-        <div className="mt-12 flex flex-col gap-8 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            Open to senior full-stack and product engineering roles, contract collaborations,
-            and editorial product work.
-          </p>
-          <ul className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground">
-            <li>
-              <a
-                href="mailto:sinhasimran10@gmail.com"
-                aria-label="Email Simran"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-              >
-                <Mail className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://linkedin.com/in/simransinha1312"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-              >
-                <Linkedin className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-              >
-                <Github className="h-4 w-4" strokeWidth={1.5} />
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>© MMXXVI — Simran Sinha</span>
-          <span>Bengaluru / 12.97°N 77.59°E</span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground antialiased">
-      <Nav />
-      <Hero />
-      <Work />
-      <About />
-      <Contact />
-    </main>
+    <PageShell>
+      <main className="text-foreground antialiased">
+        <Nav />
+        <Hero />
+        <SkillStrip />
+        <SkillsShowcase />
+        <Work />
+        <About />
+        <Footer />
+      </main>
+    </PageShell>
   );
 }

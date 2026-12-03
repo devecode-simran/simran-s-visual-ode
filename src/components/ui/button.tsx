@@ -16,12 +16,19 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        portfolio:
+          "rounded-full bg-primary px-6 py-3 font-mono text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary-foreground shadow-none transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 hover:bg-accent-bright hover:text-foreground",
+        portfolioOutline:
+          "rounded-full border border-border bg-transparent px-6 py-3 font-mono text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-foreground shadow-none transition-[transform,border-color,background-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent-bright/50 hover:bg-accent-bright/10 hover:text-foreground",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        portfolio: "h-auto",
+        portfolioSm:
+          "h-auto rounded-full px-3.5 py-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] shadow-none sm:px-4",
       },
     },
     defaultVariants: {

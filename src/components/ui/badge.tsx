@@ -14,6 +14,18 @@ const badgeVariants = cva(
         destructive:
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
+        accent:
+          "rounded-full border border-accent-bright/40 bg-accent-bright/15 px-4 py-1.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-foreground shadow-none",
+        availability:
+          "rounded-full border border-accent-bright/35 bg-background px-4 py-1.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.08em] text-foreground shadow-none",
+        pill:
+          "rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted-foreground shadow-none hover:border-accent-bright/35",
+        stat:
+          "rounded-full border border-border bg-background/80 px-3 py-1.5 font-mono text-[0.6875rem] font-normal uppercase tracking-[0.08em] text-muted-foreground shadow-none backdrop-blur-sm hover:border-accent-bright/30",
+        section:
+          "type-section-num inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-accent-bright/45 bg-transparent p-0 normal-case shadow-none",
+        portrait:
+          "mt-4 rounded-full border border-accent-bright/35 bg-background px-3 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted-foreground shadow-sm",
       },
     },
     defaultVariants: {
@@ -26,7 +38,7 @@ export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
+  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
 export { Badge, badgeVariants };
